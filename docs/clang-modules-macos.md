@@ -88,6 +88,7 @@ cmake -G Ninja ../llvm \
   -DCMAKE_OSX_ARCHITECTURES="$(uname -m)" \
   -DDEFAULT_SYSROOT="$(xcrun --show-sdk-path)" \
   -DCMAKE_INSTALL_PREFIX=/usr/local/llvm \
+  -DLIBCXX_ENABLE_TIME_ZONE_DATABASE=ON \
   -DLLVM_PARALLEL_COMPILE_JOBS="$(sysctl -n hw.ncpu)" \
   -DLLVM_PARALLEL_LINK_JOBS=4
 
@@ -107,7 +108,8 @@ cmake -G "Unix Makefiles" ../llvm \
   -DLLVM_TARGETS_TO_BUILD=Native \
   -DCMAKE_OSX_ARCHITECTURES="$(uname -m)" \
   -DDEFAULT_SYSROOT="$(xcrun --show-sdk-path)" \
-  -DCMAKE_INSTALL_PREFIX=/usr/local/llvm
+  -DCMAKE_INSTALL_PREFIX=/usr/local/llvm \
+  -DLIBCXX_ENABLE_TIME_ZONE_DATABASE=ON
 
 make -j"$(sysctl -n hw.ncpu)"
 sudo make install
