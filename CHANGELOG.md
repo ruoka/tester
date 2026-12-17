@@ -8,6 +8,19 @@ Internal refactoring is not listed — roughly half the commits since `v1.0.0` r
 Versions follow the rules in the release policy. `Unreleased` accumulates until the next
 tag; cutting a release renames that section.
 
+## [3.1.1] — 2026-12-17
+
+Minimum compiler unchanged (Clang 21 with libc++ modules); JSONL `version` 2.
+
+### Fixed
+
+- **Ubuntu 26.04 CI installs libc++ from the distro.** The runner ships clang-21 without
+  the module headers, and apt exits 100 on apt.llvm.org because that Release still carries
+  SHA1. Setup installs the headers from Ubuntu when `std.cppm` is missing.
+- **Parallel self tests keep their own capture files.** Two `--jobs` shells that sampled
+  the clock in the same tick shared one temp file, so a passing child could be read back
+  empty.
+
 ## [3.1.0] — 2026-10-24
 
 Minimum compiler unchanged (Clang 21 with libc++ modules); JSONL `version` 2.

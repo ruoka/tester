@@ -3,9 +3,18 @@
 What counts as public, how versions are numbered, what breaks a consumer, and what has to
 be true before a release is cut.
 
-## Current status: v3.0.1
+## Current status: v3.1.1
 
-**`v3.0.1`** (23 October 2026) is the current **supported** SemVer release. It is a fix
+**`v3.1.1`** (17 December 2026) is the current **supported** SemVer release. It is a fix
+release on `v3.1.0`: Ubuntu 26.04 CI installs libc++ from the distro when apt.llvm.org's
+Release still carries SHA1, and parallel self tests each keep their own capture file.
+The public surface is unchanged.
+
+**`v3.1.0`** (24 October 2026) rejected a command that passes both `--tags` and a name
+filter, points `first_failure` at the failing assertion, and added `--timeout`,
+`--test-id`, per-test timeouts, and `summary.rerun_ids`.
+
+**`v3.0.1`** (23 October 2026) is a fix
 release on `v3.0.0`: CB skips `deps/<pkg>/deps/` and `deps/<pkg>/tests/` at any depth, so a
 consumer that vendors a package at its root no longer collides on nested tester copies;
 JUnit names stay `tester/…` when the runner runs from a consumer root; and `CMakeLists.txt`
@@ -39,7 +48,7 @@ Parents should pin a release tag or an explicit commit:
 
 ```bash
 git submodule add https://github.com/ruoka/tester deps/tester
-git -C deps/tester checkout v3.0.1   # or a later tag / deliberate commit
+git -C deps/tester checkout v3.1.1   # or a later tag / deliberate commit
 ```
 
 How a parent `tools/CB.sh` finds that checkout (`deps/tester` vs sibling `../tester` vs
