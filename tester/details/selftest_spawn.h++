@@ -5,7 +5,7 @@
 #pragma once
 
 #include <algorithm>
-#include <chrono>
+#include <atomic>
 #include <cstddef>
 #include <cstdlib>
 #include <filesystem>
@@ -13,6 +13,8 @@
 #include <string>
 #include <string_view>
 #include <vector>
+
+#include <unistd.h>
 
 namespace tester_selftest {
 
@@ -170,11 +172,20 @@ inline auto read_file_text(const std::filesystem::path& path)
     return std::string{std::istreambuf_iterator<char>{file}, std::istreambuf_iterator<char>{}};
 }
 
+// Parallel self tests (--jobs) call this together. A clock reading can repeat, and two
+// shells then share one capture file: the later one truncates it, and the earlier one
+// reads nothing after the other removes it.
+inline auto capture_stem()
+{
+    static std::atomic<std::uint64_t> sequence{0};
+    const auto n = sequence.fetch_add(1, std::memory_order_relaxed);
+    return std::filesystem::temp_directory_path()
+        / ("tester_selftest_" + std::to_string(::getpid()) + "_" + std::to_string(n));
+}
+
 inline auto run_test_runner(const std::vector<std::string>& args, std::string_view extra_env = {})
 {
-    const auto stem = std::filesystem::temp_directory_path()
-        / ("tester_selftest_"
-           + std::to_string(std::chrono::steady_clock::now().time_since_epoch().count()));
+    const auto stem = capture_stem();
     const auto out_path = std::filesystem::path{stem.string() + ".out"};
     const auto err_path = std::filesystem::path{stem.string() + ".err"};
 
